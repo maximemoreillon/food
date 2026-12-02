@@ -127,12 +127,14 @@
       </template>
 
       <template v-slot:item.quantity="{ item }">
-        <v-text-field
+        <NumberInput v-model="item.quantity" />
+
+        <!-- <v-text-field
           type="number"
           v-model.number="item.quantity"
           hide-details
           density="compact"
-        />
+        /> -->
       </template>
 
       <template
