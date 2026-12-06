@@ -1,4 +1,4 @@
-# Kcalibre
+# Food
 
 A simple Nuxt app to keep track of calories and macronutrients.
 

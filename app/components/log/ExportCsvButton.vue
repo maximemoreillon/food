@@ -54,6 +54,6 @@ function exportCsv() {
   const date = props.log.date
     ? new Date(props.log.date).toISOString().split("T")[0]
     : undefined;
-  downloadCsv(date ? `kcalibre-${date}.csv` : "kcalibre.csv", csv);
+  downloadCsv(date ? `food-${date}.csv` : "food.csv", csv);
 }
 </script>

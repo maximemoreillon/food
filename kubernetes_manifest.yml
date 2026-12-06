@@ -81,15 +81,12 @@ metadata:
   name: food-manager
   annotations:
     gethomepage.dev/enabled: "true"
-    gethomepage.dev/name: Kcalibre
+    gethomepage.dev/name: Food
     gethomepage.dev/icon: mdi-food
     gethomepage.dev/group: 1P
 spec:
   hostnames:
-    - food.home.maximemoreillon.com
     - food.maximemoreillon.com
-    - kcalibre.home.maximemoreillon.com
-    - kcalibre.maximemoreillon.com
   parentRefs:
     - group: gateway.networking.k8s.io
       kind: Gateway
