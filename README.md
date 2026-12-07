@@ -12,13 +12,14 @@ A simple Nuxt app to keep track of calories and macronutrients.
 
 ## Object storage (S3)
 
-| Variable             | Description                              |
-| -------------------- | ---------------------------------------- |
-| S3_ENDPOINT          | Endpoint of the object storage provider  |
-| S3_PORT              | Port used by the object storage provider |
-| S3_BUCKET            | S3 bucket name                           |
-| S3_ACCESS_KEY_ID     | Access key ID for the bucket             |
-| S3_SECRET_ACCESS_KEY | Access key secret for the bucket         |
+| Variable                  | Description                                                     | Default        |
+| ------------------------- | --------------------------------------------------------------- | -------------- |
+| NUXT_S3_ENDPOINT          | Hostname of the object storage provider (no scheme or port)     | `localhost`    |
+| NUXT_S3_PORT              | Port used by the object storage provider                        | `443`          |
+| NUXT_S3_USE_SSL           | Connect over HTTPS. Any non-empty value enables it, even `false` | (empty: HTTP)  |
+| NUXT_S3_BUCKET            | S3 bucket name                                                  | `food-manager` |
+| NUXT_S3_ACCESS_KEY_ID     | Access key ID for the bucket                                    |                |
+| NUXT_S3_SECRET_ACCESS_KEY | Access key secret for the bucket                                |                |
 
 ## Authentication (OIDC)
 

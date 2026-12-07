@@ -48,11 +48,12 @@ API routes at `server/api/` follow REST conventions. All routes require authenti
 ### Environment variables
 ```
 NUXT_MONGOOSE_URI              # MongoDB connection string
-S3_ENDPOINT                    # MinIO/S3 endpoint
-S3_PORT                        # Storage port (9000 for MinIO)
-S3_BUCKET                      # Bucket name
-S3_ACCESS_KEY_ID               # Storage credentials
-S3_SECRET_ACCESS_KEY
+NUXT_S3_ENDPOINT               # S3 hostname, no scheme or port (default localhost)
+NUXT_S3_PORT                   # Storage port (default 443)
+NUXT_S3_USE_SSL                # Any non-empty value enables HTTPS, even "false"
+NUXT_S3_BUCKET                 # Bucket name (default food-manager)
+NUXT_S3_ACCESS_KEY_ID          # Storage credentials
+NUXT_S3_SECRET_ACCESS_KEY
 NUXT_OAUTH_OIDC_OPENID_CONFIG  # OIDC discovery URL (Keycloak)
 NUXT_OAUTH_OIDC_CLIENT_ID      # OIDC client ID
 NUXT_OAUTH_OIDC_CLIENT_SECRET  # OIDC client secret
