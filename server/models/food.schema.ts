@@ -1,5 +1,4 @@
-import { defineMongooseModel } from "#nuxt/mongoose";
-import { Schema } from "mongoose";
+import { Schema, model } from "mongoose";
 import { z } from "zod";
 
 export type Macros = {
@@ -9,11 +8,17 @@ export type Macros = {
 };
 
 // A cleared v-model.number text field sends "" rather than null/undefined,
-// so treat an empty string as "no value" too.
+// so treat an empty string as "no value" too. null becomes undefined as well,
+// so a missing number never overwrites a Mongoose schema default with null.
 export const nullishNumber = z.preprocess(
-  (value) => (value === "" ? undefined : value),
-  z.number().nullish()
+  (value) => (value === "" || value === null ? undefined : value),
+  z.number().optional()
 );
+
+// For fields Mongoose gives a default or requires: accept null, but treat it
+// as missing, so it can't overwrite the default with null.
+export const nullAsMissing = <T extends z.ZodTypeAny>(schema: T) =>
+  z.preprocess((value) => (value === null ? undefined : value), schema.optional());
 
 export const macrosInputSchema = z.object({
   protein: nullishNumber,
@@ -23,7 +28,7 @@ export const macrosInputSchema = z.object({
 
 export const servingInputSchema = z.object({
   size: nullishNumber,
-  unit: z.string().nullish(),
+  unit: nullAsMissing(z.string()),
   calories: nullishNumber,
   price: nullishNumber,
   macronutrients: macrosInputSchema.nullish(),
@@ -80,7 +85,4 @@ export const foodSchema = new Schema({
   barcode: String,
 });
 
-export const Food = defineMongooseModel({
-  name: "Food",
-  schema: foodSchema,
-});
+export const Food = model("Food", foodSchema);

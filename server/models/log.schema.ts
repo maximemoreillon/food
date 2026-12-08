@@ -1,11 +1,11 @@
-import { defineMongooseModel } from "#nuxt/mongoose";
-import { Schema } from "mongoose";
+import { Schema, model } from "mongoose";
 import { z } from "zod";
 import {
   foodSchema,
   macrosInputSchema,
   nullishNumber,
   servingInputSchema,
+  nullAsMissing,
 } from "./food.schema";
 import type { FoodT, Macros } from "./food.schema";
 
@@ -46,10 +46,10 @@ export const logFoodRecordInputSchema = z.object({
 });
 
 export const logInputSchema = z.object({
-  name: z.string().nullish(),
-  date: z.coerce.date().nullish(),
-  incomplete: z.boolean().nullish(),
-  foods: z.array(logFoodRecordInputSchema).nullish(),
+  name: nullAsMissing(z.string()),
+  date: nullAsMissing(z.coerce.date()),
+  incomplete: nullAsMissing(z.boolean()),
+  foods: nullAsMissing(z.array(logFoodRecordInputSchema)),
   calories_target: nullishNumber,
   macronutrients_minimum: macrosInputSchema.nullish(),
 });
@@ -101,7 +101,4 @@ schema.virtual("macronutrients").get(function () {
   );
 });
 
-export const Log = defineMongooseModel({
-  name: "Log",
-  schema,
-});
+export const Log = model("Log", schema);

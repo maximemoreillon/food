@@ -1,5 +1,4 @@
-import { defineMongooseModel } from "#nuxt/mongoose";
-import { Schema } from "mongoose";
+import { Schema, model } from "mongoose";
 import { z } from "zod";
 import { macrosInputSchema, nullishNumber } from "./food.schema";
 import type { Macros } from "./food.schema";
@@ -29,7 +28,4 @@ const schema = new Schema({
   },
 });
 
-export const UserConfiguration = defineMongooseModel({
-  name: "userConfiguration",
-  schema,
-});
+export const UserConfiguration = model("userConfiguration", schema);
